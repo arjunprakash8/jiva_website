@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JIVA Technologies — Proactive Health. Clinical Precision. Financial Freedom.</title>
+  <meta name="description" content="JIVA is building the foundational biometric and AI diagnostic layer connecting insurers, clinical networks, and patients across the world's fastest-growing health economies — launching in Kenya, scaling to East Africa, India, and the US." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════ NAV ════════════════════════ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#hero" class="brand" aria-label="JIVA Technologies home">
+        <span class="brand__mark">
+          <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+            <path class="brand__pulse" d="M2 16 H9 L12 8 L16 24 L20 13 L23 16 H30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__word">JIVA <i>Technologies</i></span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#problem">Problem</a>
+        <a href="#kenya">Why Kenya</a>
+        <a href="#model">Model</a>
+        <a href="#platform">Platform</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#markets">Markets</a>
+        <a href="#team">Team</a>
+      </nav>
+      <a href="#partner" class="btn btn--ghost nav__cta">Partner with us</a>
+      <button class="nav__menu" id="navMenu" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ════════════════════════ HERO ════════════════════════ -->
+  <section class="hero" id="hero">
+    <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero__glow"></div>
+    <div class="hero__grid-overlay" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div class="hero__copy reveal">
+        <h1 class="hero__title">
+          <span class="serif">Health is Wealth.</span>
+        </h1>
+        <p class="hero__tag">Proactive Health. Clinical Precision. Financial Freedom.</p>
+        <p class="hero__lede">
+          JIVA is building the foundational <strong>biometric and AI diagnostic layer</strong>
+          connecting insurers, clinical networks, and patients across the world's fastest-growing
+          health economies — launching in Kenya, scaling to East Africa, India, and the US,
+          engineered from day one to global validation standards.
+        </p>
+        <div class="hero__actions">
+          <a href="#partner" class="btn btn--primary">Join the JIVA Network</a>
+          <a href="#problem" class="btn btn--ghost">See the problem ↓</a>
+        </div>
+        <div class="hero__timeline" role="list">
+          <div class="tl" role="listitem"><b>2026</b><span>Kenya deployment live</span></div>
+          <div class="tl__arrow">→</div>
+          <div class="tl" role="listitem"><b>Q3 2027</b><span>E. Africa &amp; India</span></div>
+          <div class="tl__arrow">→</div>
+          <div class="tl" role="listitem"><b>End 2027</b><span>US market launch</span></div>
+        </div>
+      </div>
+
+      <div class="hero__visual reveal" data-delay="160">
+        <!-- HIGGSFIELD IMAGE SLOT: hero render of the JIVA Band on wrist with glowing biometric data, dark cinematic.
+             Drop file at assets/hero-band.png and uncomment the <img> below to replace the SVG fallback. -->
+        <!-- <img src="assets/hero-band.png" alt="JIVA Band" class="hero__img" /> -->
+        <div class="device-card" data-tilt>
+          <div class="device-card__ring" data-depth="40">
+            <svg viewBox="0 0 200 200" class="hindex" aria-label="JIVA Health Score 87">
+              <circle cx="100" cy="100" r="84" class="hindex__track"/>
+              <circle cx="100" cy="100" r="84" class="hindex__bar" id="hindexBar"/>
+              <text x="100" y="92" class="hindex__num" id="hindexNum">0</text>
+              <text x="100" y="122" class="hindex__lbl">HEALTH SCORE</text>
+            </svg>
+          </div>
+          <div class="device-card__ecg" data-depth="26">
+            <svg viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true">
+              <path id="ecgPath" d="M0 40 H120 l12 -28 l10 56 l14 -50 l10 22 H300 l12 -28 l10 56 l14 -50 l10 22 H600"
+                    fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="device-card__stats" data-depth="14">
+            <div><b>72 bpm</b><span>Heart rate</span></div>
+            <div><b>98%</b><span>SpO₂</span></div>
+            <div><b>41 ms</b><span>HRV</span></div>
+            <div><b>24/7</b><span>Telemetry</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero__partners container">
+      <span>Built with &amp; for</span>
+      <div class="logos">
+        <i>STAR General Insurance</i><i>SHA Kenya</i><i>Lifecare Hospitals</i><i>Bliss / Dawa Nyumbani</i><i>Nairobi West Hospital</i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ PROBLEM ════════════════════════ -->
+  <section class="section" id="problem">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="kicker">The Problem — Global &amp; Local</span>
+        <h2 class="serif">Insurers are losing money on the one number they can't see.</h2>
+        <p class="section__sub">
+          Medical underwriting is structurally loss-making, chronic disease is exploding, and the
+          14–21 days of deterioration before a hospitalization are invisible to the insurers and
+          doctors who pay for it.
+        </p>
+      </div>
+
+      <div class="prob-grid">
+        <article class="card reveal">
+          <h3>Claims Deficit</h3>
+          <p>Medical books exceed 100% loss ratios (industry average ~79% claims + 30–40% expenses). US medical debt exceeds <strong>$220B</strong>.</p>
+        </article>
+        <article class="card reveal" data-delay="60">
+          <h3>Chronic Disease Crisis · Kenya</h3>
+          <p>Non-communicable diseases now drive <strong>over 50%</strong> of all hospital admissions and nearly 40% of deaths — and 74% of mortality globally.</p>
+        </article>
+        <article class="card reveal" data-delay="120">
+          <h3>The Monitoring Blind Spot</h3>
+          <p>There is a <strong>14–21 day window</strong> of deterioration before emergency hospitalization that is completely invisible to insurers and doctors.</p>
+        </article>
+        <article class="card reveal">
+          <h3>African Data Blind Spot</h3>
+          <p>Africa is ~17% of the global population and ~25% of disease burden — yet <strong>&lt;1%</strong> of clinical-AI training data. No continuous biometric dataset exists for Sub-Saharan populations.</p>
+        </article>
+        <article class="card reveal" data-delay="60">
+          <h3>Chronic Disease Crisis · US</h3>
+          <p><strong>119M</strong> US adults carry chronic illnesses, with exploding growth in metabolic syndromes — the expansion market behind Kenya.</p>
+        </article>
+        <article class="card reveal" data-delay="120">
+          <h3>Geographic Access</h3>
+          <p>Doctor-to-patient ratios exceed <strong>1:16,000</strong> in some regions, leaving rural and peri-urban populations highly vulnerable.</p>
+        </article>
+      </div>
+
+      <div class="bigstat reveal">
+        <div class="bigstat__item">
+          <span class="bigstat__num" data-count="1.59" data-prefix="KES " data-decimals="2">0</span>
+          <span class="bigstat__lbl">SHA pays out for every <b>KES 1</b> collected — an effective ~159% loss ratio in year one.</span>
+          <div class="lossbar" data-viz="loss" tabindex="0">
+            <div class="lossbar__track">
+              <div class="lossbar__fill" style="--w:99.4%"></div>
+              <div class="lossbar__mark"><span>break-even · 100%</span></div>
+            </div>
+            <div class="lossbar__nums"><span>KES 57.7B collected</span><span class="lossbar__out">KES 91.5B paid out</span></div>
+          </div>
+        </div>
+        <div class="bigstat__divider"></div>
+        <div class="bigstat__item">
+          <span class="bigstat__num" data-count="8" data-prefix="$" data-suffix="/mo">0</span>
+          <span class="bigstat__lbl">JIVA PMPM subscription — <b>lower than a single clinic visit</b>, paid by the insurer.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ WHY KENYA ════════════════════════ -->
+  <section class="section section--alt" id="kenya">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="kicker">Why Kenya — The Launch Market</span>
+        <h2 class="serif">The largest insurance class in Kenya is the one insurers can least afford to keep underwriting.</h2>
+        <p class="section__sub">
+          The most-bought medical cover loses money on its worst chronic books — and that
+          contradiction is the opening. The JIVA wedge is the one lever no prior Kenyan attempt
+          ever pulled: <strong>continuous biometrics turned into prevention.</strong>
+        </p>
+      </div>
+
+      <div class="kpi-row reveal">
+        <div class="kpi"><b>KES 73.5B</b><span>Private medical premium — 36% of all general insurance</span></div>
+        <div class="kpi"><b>&gt;100%</b><span>Medical combined ratio — loses money before investment income</span></div>
+        <div class="kpi"><b>112%+</b><span>Loss ratios on chronic-cohort claims specifically</span></div>
+        <div class="kpi"><b>10–12%</b><span>Annual medical inflation, compounding every unprevented episode</span></div>
+      </div>
+
+      <div class="split">
+        <div class="split__text reveal">
+          <span class="kicker">The Core Problem</span>
+          <h3 class="serif">The loss leader is chronic disease.</h3>
+          <p>The ~79% industry claims ratio hides the real story — an average of cheap, healthy lives and a small chronic cohort that consumes far more than it pays in. JIVA introduces the first lever that changes the underlying risk instead of rationing access to it.</p>
+          <ul class="ticks">
+            <li>57 insurers compete for one tiny, loss-making pool — driving undercutting and insolvencies.</li>
+            <li>No insurer assigns individual-level continuous risk scores — underwriting is a single snapshot at enrollment.</li>
+            <li>SHA, the national scheme, is failing on exactly the problem JIVA solves: managing chronic risk.</li>
+          </ul>
+        </div>
+        <div class="split__visual reveal" data-delay="120">
+          <div class="econ" data-viz="econ">
+            <h4>The prevention arithmetic</h4>
+            <div class="ebar" tabindex="0">
+              <div class="ebar__top"><span class="ebar__lbl">Early intervention</span><span class="ebar__val">$3–$8</span></div>
+              <div class="ebar__track"><div class="ebar__fill ebar__fill--a" style="--w:4%"></div></div>
+              <p class="ebar__cap">Point-of-care test + telemedicine consult — catches a deteriorating patient early.</p>
+            </div>
+            <div class="ebar" tabindex="0">
+              <div class="ebar__top"><span class="ebar__lbl">Avoided admission</span><span class="ebar__val">$300–$1,500</span></div>
+              <div class="ebar__track"><div class="ebar__fill ebar__fill--b" style="--w:100%"></div></div>
+              <p class="ebar__cap">A single avoidable chronic admission in a private facility.</p>
+            </div>
+            <div class="econ__ratio">A <b class="econ__mult" data-count="180" data-suffix="×" data-prefix="40–">40–180×</b> cost ratio — prevention is an investment, not a cost.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="india reveal">
+        <span class="kicker">The India Parallel</span>
+        <p>Same product, opposite economics. India's risk-priced, retail-led health insurers run profitable books (Star Health: ~94.8% combined, ~70.7% claims). Kenya has the same disease burden but almost none of the individual-pricing machinery. <strong>JIVA supplies the one input that makes risk-priced individual health possible — and lets a Kenyan medical book behave like a profitable Indian retail book.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ MODEL ════════════════════════ -->
+  <section class="section" id="model">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="kicker">The Model</span>
+        <h2 class="serif">A B2B2C, insurer-paid subscription that pays for itself.</h2>
+        <p class="section__sub">
+          Insurers pay <strong>$8 per member, per month</strong> (~$96/year) for hardware and
+          software. Preventing or deferring a single high-cost chronic admission across a few
+          hundred members covers the entire contract.
+        </p>
+      </div>
+
+      <!-- Closed loop -->
+      <div class="loop reveal" id="loop">
+        <div class="loop__progress" aria-hidden="true"><i></i></div>
+        <div class="loop__step">
+          <span class="loop__n">01</span>
+          <h4>The Patient</h4>
+          <p>Wears the JIVA Band; telemetry streamed 24/7. Bi-annual clinical validation via Mobile Health Units.</p>
+        </div>
+        <div class="loop__arrow">→</div>
+        <div class="loop__step">
+          <span class="loop__n">02</span>
+          <h4>AI Processing</h4>
+          <p>Proprietary engine detects autonomic anomalies and updates the individual Health Index in real time.</p>
+        </div>
+        <div class="loop__arrow">→</div>
+        <div class="loop__step">
+          <span class="loop__n">03</span>
+          <h4>Clinical Action</h4>
+          <p>Alerts trigger. In-network clinicians initiate telemedicine check-ins and predictive reports.</p>
+        </div>
+        <div class="loop__arrow">→</div>
+        <div class="loop__step">
+          <span class="loop__n">04</span>
+          <h4>The Payer</h4>
+          <p>Insurers view risk distribution. Premium discounts and coverage scale to verified user risk.</p>
+        </div>
+      </div>
+
+      <div class="rev-grid">
+        <div class="rev reveal">
+          <h4>Revenue · JIVA360 Platform</h4>
+          <ul class="ticks">
+            <li>PMPM subscription per enrolled member</li>
+            <li>CMS RPM billing share from partners (US)</li>
+            <li>Population-health SaaS — HEDIS dashboards</li>
+          </ul>
+        </div>
+        <div class="rev reveal" data-delay="80">
+          <h4>Revenue · JIVA AI</h4>
+          <ul class="ticks">
+            <li>AI diagnostic licensing</li>
+            <li>Data-asset licensing for pharma research</li>
+            <li>Planned path to CE &amp; SaMD / FDA clearance (Phase 3)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ PLATFORM ════════════════════════ -->
+  <section class="section section--alt" id="platform">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="kicker">The Platform — Three Layers</span>
+        <h2 class="serif">From raw telemetry to a real-time underwriting signal.</h2>
+      </div>
+
+      <div class="layers">
+        <div class="layer reveal">
+          <span class="layer__id">Layer 01</span>
+          <h3>Data Collection</h3>
+          <p>The JIVA Band (24/7 telemetry), bi-annual Mobile Health Units, clinical records and partner feeds — integrated via direct uploads or in-app scans.</p>
+        </div>
+        <div class="layer reveal" data-delay="80">
+          <span class="layer__id">Layer 02</span>
+          <h3>App &amp; Storage</h3>
+          <p>Historical data, behavioral habits, prescriptions and past consultations. Tailored portals for patients, clinicians and insurers with integrated identity verification.</p>
+        </div>
+        <div class="layer reveal" data-delay="160">
+          <span class="layer__id">Layer 03</span>
+          <h3>AI Diagnostics</h3>
+          <p>A Health Risk Index continuously updating per patient. Diagnostic recognition, doctor-assistance tools and streamlined telemedicine reports.</p>
+        </div>
+      </div>
+
+      <!-- Health Index detail -->
+      <div class="hindex-detail reveal">
+        <div class="hindex-detail__copy">
+          <span class="kicker">The JIVA Health Index</span>
+          <h3 class="serif">A unified 0–100 composite risk profile — real-time underwriting.</h3>
+          <p>Computed continuously across four analytic engines. Every threshold that can drive a clinical or coverage decision carries an explicit doctor-validation gate.</p>
+          <div class="hindex-detail__grid">
+            <div><b>Core Vital Analytics</b><span>Heartbeat variance, blood-pressure trends, early metabolic anomaly detection</span></div>
+            <div><b>Sleep Architecture</b><span>Deep / Light / REM segmentation, overnight breathing stability</span></div>
+            <div><b>Metabolic Exertion</b><span>Active motion, energy expenditure, physical-strain loops</span></div>
+            <div><b>Stress &amp; Recovery</b><span>24/7 HRV baseline monitoring &amp; recovery profiling</span></div>
+          </div>
+        </div>
+        <div class="hindex-detail__streams">
+          <h4>Four Input Streams</h4>
+          <div class="stream"><b>01 · JIVA Band</b><span>ECG &amp; HRV · BP trends (PTT) · sugar risk · sleep trajectory</span></div>
+          <div class="stream"><b>02 · Mobile Unit</b><span>72-test labs · 12-lead ECG · X-ray / retinal · HbA1c &amp; lipids</span></div>
+          <div class="stream"><b>03 · Clinical Records</b><span>App scans/uploads · physician notes · ICD-10 codings</span></div>
+          <div class="stream"><b>04 · Partner Data</b><span>Claims · identity verification · SHA Kenya pools</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ HARDWARE ════════════════════════ -->
+  <section class="section" id="hardware">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="kicker">Hardware Telemetry</span>
+        <h2 class="serif">Two devices. One continuous, clinical-grade data layer.</h2>
+        <p class="section__sub">A medical-grade wearable for 24/7 telemetry, paired with a 72-test Mobile Health Unit for bi-annual ground-truth calibration.</p>
+      </div>
+
+      <div class="hw-tabs reveal">
+        <button class="hw-tab is-active" data-tab="band">The JIVA Band</button>
+        <button class="hw-tab" data-tab="mhu">Mobile Health Unit (MHU)</button>
+      </div>
+
+      <!-- BAND -->
+      <div class="hw-panel is-active" id="tab-band">
+        <div class="hw">
+          <div class="hw__visual reveal">
+            <div class="hw__band" data-tilt>
+              <div class="hw__band-glow" aria-hidden="true"></div>
+              <div class="hw__band-float" data-depth="34">
+                <img src="assets/band.png" alt="The JIVA Band" class="hw__band-img" />
+              </div>
+              <span class="hw__tagline">PPG + ECG · FCC · CE · RoHS · SRRC</span>
+            </div>
+          </div>
+          <div class="hw__specs reveal" data-delay="100">
+            <h3 class="serif">The JIVA Band <span class="hw__models">W9 · W10</span></h3>
+            <p class="hw__intro">Medical-grade smart band built on the Goodix GR551x platform. Two builds: <b>W9 (PPG)</b> and <b>W10 (PPG + ECG)</b>.</p>
+            <div class="spec-grid">
+              <div class="spec"><span>Sensors</span><b>PPG biosensor · ECG electrodes (W10) · ambient light · thermistor · accelerometer · gyroscope</b></div>
+              <div class="spec"><span>MCU</span><b>ARM® Cortex®-M4F, Goodix GR551x series</b></div>
+              <div class="spec"><span>Biosensor</span><b>322X PPG / ECG sensor</b></div>
+              <div class="spec"><span>Connectivity</span><b>Bluetooth BLE 5.1 · iOS &amp; Android</b></div>
+              <div class="spec"><span>Battery</span><b>95mAh Li-polymer · 10–15 day life · magnetic charging</b></div>
+              <div class="spec"><span>Durability</span><b>IP68 waterproof · aviation-grade matte aluminium · N54 magnetic liquid silicone + nylon strap</b></div>
+              <div class="spec"><span>Form factor</span><b>10mm ultra-thin · 210 × 18 × 76 mm · 115g</b></div>
+              <div class="spec"><span>Certifications</span><b>FCC · CE · RoHS · SRRC</b></div>
+            </div>
+            <div class="chips">
+              <span class="chip">Heart Rate</span><span class="chip">ECG</span><span class="chip">Blood Oxygen</span>
+              <span class="chip">Blood Pressure</span><span class="chip">HRV</span><span class="chip">Sleep</span>
+              <span class="chip">Wrist &amp; Ambient Temp</span><span class="chip">Mental Stress</span><span class="chip">Menstrual Cycle</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MHU -->
+      <div class="hw-panel" id="tab-mhu">
+        <div class="hw">
+          <div class="hw__visual reveal">
+            <!-- HIGGSFIELD IMAGE SLOT: render of the SK-T9 Mobile Health Unit cabin. Drop at assets/mhu.png -->
+            <!-- <img src="assets/mhu.png" alt="JIVA Mobile Health Unit" /> -->
+            <div class="hw__placeholder" data-tilt>
+              <svg viewBox="0 0 240 300" aria-hidden="true">
+                <rect x="48" y="30" width="144" height="244" rx="14" class="hw-mhu-body"/>
+                <rect x="64" y="50" width="112" height="150" rx="8" class="hw-mhu-screen"/>
+                <path d="M76 130 H96 l8 -22 l10 44 l9 -30 l6 8 H164" fill="none" class="hw-band-ecg"/>
+                <rect x="72" y="216" width="96" height="14" rx="7" class="hw-mhu-drawer"/>
+                <rect x="72" y="240" width="96" height="14" rx="7" class="hw-mhu-drawer"/>
+              </svg>
+              <span class="hw__tagline">SK-T9 · 72-test telemedicine cabin</span>
+            </div>
+          </div>
+          <div class="hw__specs reveal" data-delay="100">
+            <h3 class="serif">Mobile Health Unit <span class="hw__models">SK-T9</span></h3>
+            <p class="hw__intro">A self-contained telemedicine health cabin — the bi-annual ground-truth calibration and the mechanism that makes the rural phase credible. 72-test capability with point-of-care diagnostics and a live remote-doctor link.</p>
+            <div class="spec-grid">
+              <div class="spec"><span>Vitals</span><b>Height &amp; weight (±0.1) · forehead temperature (±0.3℃) · blood pressure (±2mmHg) · SpO₂ (±2%) · ECG</b></div>
+              <div class="spec"><span>Body composition</span><b>Multi-frequency 4-electrode analysis · body fat, BMI, indicators</b></div>
+              <div class="spec"><span>Point-of-care labs</span><b>Blood glucose · uric acid · total cholesterol · blood lipids (HDL/LDL/TG)</b></div>
+              <div class="spec"><span>Optional modules</span><b>Stethoscope · dermatoscope · otoscope · iris scope</b></div>
+              <div class="spec"><span>Telemedicine</span><b>21.5" 1500-nit touchscreen · HD video conferencing · remote call &amp; monitoring</b></div>
+              <div class="spec"><span>Identity</span><b>Face recognition · ID card · QR code · phone number — auto profile creation</b></div>
+              <div class="spec"><span>Connectivity</span><b>WiFi / LAN / 4G · cloud server · Android platform</b></div>
+              <div class="spec"><span>Physical</span><b>Split, transportable design · ~78kg · 100–240V AC · translucent privacy glass door</b></div>
+            </div>
+            <div class="chips">
+              <span class="chip">Height &amp; Weight</span><span class="chip">Body Composition</span><span class="chip">Temperature</span>
+              <span class="chip">Blood Pressure</span><span class="chip">Blood Oxygen</span><span class="chip">ECG</span>
+              <span class="chip">Glucose</span><span class="chip">Uric Acid</span><span class="chip">Cholesterol</span><span class="chip">Lipids</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ MARKETS / EXPANSION ════════════════════════ -->
+  <section class="section section--alt" id="markets">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="kicker">Markets &amp; Expansion</span>
+        <h2 class="serif">Prove the model in Kenya. Export it to every emerging health economy.</h2>
+        <p class="section__sub">
+          The insurance revenue funds the data collection; the data collection builds an
+          Africa-trained model no incumbent can replicate; the model's value compounds with every
+          member-day of biometrics. The flywheel is the moat.
+        </p>
+      </div>
+
+      <div class="roadmap reveal">
+        <div class="phase">
+          <span class="phase__tag">Phase 01 · 2026 → Q2 2027</span>
+          <h3>Kenya Operations</h3>
+          <ul>
+            <li>Scale STAR pilot (70 → 1,900 → 19,000 lives)</li>
+            <li>Deploy Mobile Health Units</li>
+            <li>Secure hospital data for ML training</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <span class="phase__tag">Phase 02 · Q3 2027</span>
+          <h3>East Africa &amp; India</h3>
+          <ul>
+            <li>Open East-African pipelines</li>
+            <li>Indian market entry</li>
+            <li>Scaled, demographic-specific AI training</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <span class="phase__tag">Phase 03 · End 2027</span>
+          <h3>US Market Launch</h3>
+          <ul>
+            <li>Launch US healthcare diagnostic tool</li>
+            <li>Capture CMS RPM billing pools</li>
+            <li>International standards: FDA, CE, HIPAA</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tam reveal">
+        <h3 class="serif">Sizing the opportunity</h3>
+        <div class="tam__grid">
+          <div class="tam__col">
+            <span class="tam__num">$1.82M</span>
+            <span class="tam__lbl">SOM · Beachhead</span>
+            <p>STAR General full base — 19,000 lives at $8/member/month. Signed first partner; chronic cohort first.</p>
+          </div>
+          <div class="tam__col">
+            <span class="tam__num">$96–290M</span>
+            <span class="tam__lbl">SAM · Private Channel</span>
+            <p>~1–3M privately-insured Kenyan lives across Jubilee, AAR, APA, Britam, CIC and peers.</p>
+          </div>
+          <div class="tam__col">
+            <span class="tam__num">$2.8B+</span>
+            <span class="tam__lbl">TAM · National Mandated</span>
+            <p>SHA: ~5M paying today → ~29M registered → ~57M mandated. Long-horizon public channel.</p>
+          </div>
+          <div class="tam__col tam__col--accent">
+            <span class="tam__num">$148B</span>
+            <span class="tam__lbl">The Data / AI Asset</span>
+            <p>Global AI-in-healthcare market by 2029 — pharma, reinsurers, DFIs and governments all need African-validated data that does not yet exist.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ TRACTION ════════════════════════ -->
+  <section class="section" id="traction">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="kicker">Traction &amp; Regional Milestones</span>
+        <h2 class="serif">Contracted, in market, and compiling clinical documentation.</h2>
+      </div>
+      <div class="traction-grid reveal">
+        <div class="tcard"><b>STAR · 70-User Pilot</b><span>Commercial study live in Nairobi for data validation.</span></div>
+        <div class="tcard"><b>STAR · 1,900 Chronic Cohort</b><span>Chronic-care pool integration for high-risk management.</span></div>
+        <div class="tcard"><b>STAR · 19,000 Full Base</b><span>Market rollout targeting the full client base, then 200,000+ policyholders.</span></div>
+        <div class="tcard"><b>SHA Kenya Data</b><span>Full data-integration pipeline with the SHA platform.</span></div>
+        <div class="tcard"><b>Bliss / Dawa Nyumbani</b><span>Telemedical delivery partner — workflows mapped and active.</span></div>
+        <div class="tcard"><b>Lifecare Hospitals</b><span>Clinical integration active across healthcare assets.</span></div>
+        <div class="tcard"><b>Nairobi West Hospital</b><span>Ingestion pipeline established for baseline training.</span></div>
+        <div class="tcard"><b>MediMaze Portal</b><span>Software partner powering the JIVA360 backend and security.</span></div>
+        <div class="tcard"><b>CE Certification</b><span>Clinical-trial documentation compiled for the 2026 pilot.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ TEAM ════════════════════════ -->
+  <section class="section section--alt" id="team">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="kicker">The Founding Team</span>
+        <h2 class="serif">Operators, clinicians and quants building the global standard.</h2>
+      </div>
+
+      <div class="team-grid reveal">
+        <div class="member">
+          <div class="member__avatar">SS</div>
+          <b>Shlok Saini</b><span class="member__role">Co-Founder &amp; CEO</span>
+          <p>Management Science &amp; Engineering + Economics. Healthcare and insurance exposure through Bliss GVS Pharma; deep quantitative background.</p>
+        </div>
+        <div class="member member--highlight">
+          <div class="member__avatar">AP</div>
+          <b>Arjun Prakash</b><span class="member__role">Co-Founder &amp; COO</span>
+          <p>Economics + Human Biology. Sport-physiology background with hands-on operational execution; deep marketing and large-scale HR expertise.</p>
+        </div>
+        <div class="member">
+          <div class="member__avatar">AB</div>
+          <b>Agastya Bhartia</b><span class="member__role">Co-Founder</span>
+          <p>Biology + Math. Life-sciences (Jubilant Bhartia) and media/marketing (Hindustan Times); coordinating global life-sciences architecture and AI strategy.</p>
+        </div>
+      </div>
+
+      <div class="leaders reveal">
+        <div class="leaders__col">
+          <h4>Leadership &amp; Advisory</h4>
+          <ul>
+            <li><b>Ramdev Krishnan</b> — Full-Time Director / CTO. Ex-Tata Communications; directed 10,000+ MHUs across regional markets.</li>
+            <li><b>Dr. Deepak Kumar</b> — Clinical Director / CHO. Two decades in intensive care across Indian and Kenyan capitals.</li>
+            <li><b>Ali Abbas Jaipuri</b> — Procurement Director. 25+ years sourcing medical equipment across East Africa.</li>
+            <li><b>Asif Ali Ansari</b> — Full-Time Director. Built SHA software via Apeiro / Sirius IHC; institutional network lead.</li>
+          </ul>
+        </div>
+        <div class="leaders__col">
+          <h4>Validation &amp; Advisors</h4>
+          <p class="leaders__group">Stanford University Faculty</p>
+          <ul class="leaders__names">
+            <li>Prof. Suzanne Tamang (Stanford Medicine)</li>
+            <li>Prof. Milana Trounce (Stanford Medicine)</li>
+            <li>Prof. Thomas MaCurdy (Stanford Economics)</li>
+            <li>Prof. Lola Falasinnu (Stanford Medicine)</li>
+            <li>Prof. Michael Snyder (Chair of Genetics, Stanford Medicine)</li>
+            <li>Prof. Ronjon Nag (Stanford Medicine)</li>
+          </ul>
+          <p class="leaders__group">Global Industry Leaders</p>
+          <ul class="leaders__names">
+            <li>Sitoyo Lopokoiyit — CEO P&amp;PB, Absa &amp; former CEO, M-PESA Africa</li>
+            <li>David Rhew — Global CMO, Microsoft</li>
+            <li>Julie Yoo — General Partner, a16z; Founder, Kyruus Health</li>
+            <li>Sami Inkinen — Founder &amp; CEO, Virta Health</li>
+            <li>Dan Desmond — President, SIMI Group</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ PARTNER / CTA ════════════════════════ -->
+  <section class="cta" id="partner">
+    <div class="cta__glow"></div>
+    <div class="container cta__inner reveal">
+      <span class="kicker">Partner With Us</span>
+      <h2 class="serif">Deploy a 180-day pilot over a targeted cohort.</h2>
+      <p>JIVA manages hardware, training and onboarding. Replace reactive annual claim-setting with continuous biometric risk profiles — and extend care reach between clinic intervals with automated Rx-adherence loops.</p>
+      <div class="cta__cols">
+        <div class="cta__card">
+          <h4>For Insurers</h4>
+          <ul class="ticks">
+            <li>Continuous risk visibility &amp; loss avoidance</li>
+            <li>Targeted claims suppression &amp; pool stability (20–35%)</li>
+            <li>Dynamic pricing &amp; health dividends</li>
+          </ul>
+        </div>
+        <div class="cta__card">
+          <h4>For Clinical Networks</h4>
+          <ul class="ticks">
+            <li>Continuous care &amp; chronic management between visits</li>
+            <li>AI validation &amp; ingestion efficiency — lower ER volumes</li>
+            <li>Flexible network integration pathways</li>
+          </ul>
+        </div>
+      </div>
+      <a href="mailto:partners@jiva360.info" class="btn btn--primary btn--lg">Start a conversation →</a>
+    </div>
+  </section>
+
+  <!-- ════════════════════════ FOOTER ════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="brand">
+          <span class="brand__mark">
+            <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+              <path class="brand__pulse" d="M2 16 H9 L12 8 L16 24 L20 13 L23 16 H30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand__word">JIVA <i>Technologies</i></span>
+        </div>
+        <p>Health is Wealth.<br/>Building the global standard for biometric intelligence.</p>
+      </div>
+      <div class="footer__meta">
+        <span>JIVA Technologies Limited</span>
+        <span>Palo Alto, CA 94301 · Nairobi, Kenya</span>
+        <a href="https://jiva360.info">jiva360.info</a>
+      </div>
+    </div>
+    <div class="footer__fine container">
+      © 2026 JIVA Technologies Limited. Figures are estimates for planning and partnership context.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
